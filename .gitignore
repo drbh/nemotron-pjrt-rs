@@ -1,0 +1,10 @@
+/target/
+/.venv/
+/artifacts/
+/runtime/
+/vendor/
+__pycache__/
+
+/.ruff_cache/
+.notes/
+/results/

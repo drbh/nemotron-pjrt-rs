@@ -1,0 +1,29 @@
+[Unit]
+Description=Nemotron Rust PJRT embedding server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=nemotron
+Group=nemotron
+Environment=RAYON_NUM_THREADS=2
+ExecStart=/opt/nemotron/bin/nemotron-pjrt-rs serve --plugin /opt/nemotron/lib/libtpu.so --bundle /srv/nemotron/bundle --addr 127.0.0.1:8098 --trace-file /var/log/nemotron/trace.jsonl --drain-timeout-secs 30
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+KillSignal=SIGTERM
+KillMode=control-group
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+LogsDirectory=nemotron
+UMask=0077
+LimitNOFILE=4096
+TasksMax=512
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+[project]
+name = "nemotron-pjrt-tools"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "jax==0.12.1",
+  "safetensors==0.7.0",
+  "flatbuffers==25.12.19",
+  "numpy==2.5.5",
+  "ml-dtypes==0.7.0",
+]
+
+[dependency-groups]
+dev = ["ruff==0.17.4", "httpx==0.28.1", "tokenizers>=0.22,<0.24"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["vendor", "artifacts", "runtime"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
